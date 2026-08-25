@@ -1,91 +1,70 @@
-import './upload.css';
 import { useState, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
+import AppLayout from '../components/layout';
 
 function Upload() {
   const [dragActive, setDragActive] = useState(false);
-  const navigate = useNavigate();
   const [selectedFile, setSelectedFile] = useState(null);
-  const [error, setError] = useState('');
+  const navigate = useNavigate();
   const fileInputRef = useRef(null);
 
-  const ACCEPTED_TYPES = ['audio/mpeg', 'audio/wav', 'audio/x-m4a', 'audio/mp4'];
-  const MAX_SIZE_MB = 20;
-
-  const validateFile = (file) => {
-    if (!ACCEPTED_TYPES.includes(file.type)) {
-      return 'Please upload an MP3, WAV, or M4A file.';
+  const handleFiles = (files) => {
+    if (files.length > 0) {
+      setSelectedFile(files[0]);
     }
-    if (file.size > MAX_SIZE_MB * 1024 * 1024) {
-      return 'File is too large — please keep it under the demo limit.';
-    }
-    return '';
-  };
-
-  const handleFile = (file) => {
-    const validationError = validateFile(file);
-    if (validationError) {
-      setError(validationError);
-      setSelectedFile(null);
-      return;
-    }
-    setError('');
-    setSelectedFile(file);
   };
 
   const handleDrop = (e) => {
     e.preventDefault();
     setDragActive(false);
-    if (e.dataTransfer.files?.[0]) {
-      handleFile(e.dataTransfer.files[0]);
-    }
+    handleFiles(e.dataTransfer.files);
   };
 
-  const handleChange = (e) => {
-    if (e.target.files?.[0]) {
-      handleFile(e.target.files[0]);
-    }
-  };
-
-  const handleUploadClick = () => {
-  console.log('Uploading:', selectedFile);
-  navigate('/processing');
-};
   return (
-    <div className="upload-page">
-      <h1>Upload Your Lecture</h1>
-      <p className="subtitle">Let AI organize your notes. Drag and drop your audio file below to begin processing.</p>
+    <AppLayout>
+      <div className="flex-1 flex flex-col justify-center max-w-4xl mx-auto w-full py-lg px-margin-mobile md:px-margin-desktop">
+        <div className="text-center mb-lg">
+          <h1 className="text-4xl font-bold text-on-surface mb-2 tracking-tight">Upload Your Lecture</h1>
+          <p className="text-lg text-on-surface-variant">
+            Let AI organize your notes. Drag and drop your audio file below to begin processing.
+          </p>
+        </div>
 
-      <div
-        className={`dropzone ${dragActive ? 'dropzone-active' : ''}`}
-        onDragOver={(e) => { e.preventDefault(); setDragActive(true); }}
-        onDragLeave={() => setDragActive(false)}
-        onDrop={handleDrop}
-        onClick={() => fileInputRef.current.click()}
-      >
-        <input
-          ref={fileInputRef}
-          type="file"
-          accept=".mp3,.wav,.m4a"
-          onChange={handleChange}
-          style={{ display: 'none' }}
-        />
-        <p className="dropzone-text">
-          {selectedFile ? selectedFile.name : 'Click to upload or drag & drop'}
-        </p>
-        <p className="dropzone-hint">Supports MP3, WAV, M4A (Max 10 minutes for demo)</p>
+        <div
+          className={`border-2 border-dashed rounded-xl p-xl flex flex-col items-center justify-center cursor-pointer min-h-[400px] transition-colors duration-300 ${
+            dragActive ? 'border-primary bg-blue-50' : 'border-primary/30 bg-gray-50 hover:bg-blue-50'
+          }`}
+          onClick={() => fileInputRef.current.click()}
+          onDragOver={(e) => { e.preventDefault(); setDragActive(true); }}
+          onDragLeave={() => setDragActive(false)}
+          onDrop={handleDrop}
+        >
+          <div className="bg-secondary-container text-primary rounded-full w-20 h-20 flex items-center justify-center mb-6">
+            <span className="material-symbols-outlined text-4xl">upload_file</span>
+          </div>
+          <h3 className="text-xl font-semibold text-on-surface mb-2">
+            {selectedFile ? `Selected: ${selectedFile.name}` : 'Click to upload or drag & drop'}
+          </h3>
+          <p className="text-on-surface-variant mb-8">Supports MP3, WAV, M4A (Max 10 minutes for free tier)</p>
+          <button
+            className="bg-primary text-white px-8 py-3 rounded-lg font-semibold shadow-sm hover:opacity-90 transition-all"
+            onClick={(e) => {
+              e.stopPropagation();
+              if (selectedFile) navigate('/processing');
+            }}
+          >
+            {selectedFile ? 'Upload' : 'Choose File'}
+          </button>
+          <input
+            ref={fileInputRef}
+            accept=".mp3,.wav,.m4a"
+            className="hidden"
+            type="file"
+            onChange={(e) => handleFiles(e.target.files)}
+          />
+        </div>
       </div>
-
-      {error && <p className="error-text">{error}</p>}
-
-      <button
-        className="choose-file-btn"
-        onClick={handleUploadClick}
-        disabled={!selectedFile}
-      >
-        {selectedFile ? 'Upload' : 'Choose File'}
-      </button>
-    </div>
+    </AppLayout>
   );
 }
 

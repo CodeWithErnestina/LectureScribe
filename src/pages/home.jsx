@@ -40,7 +40,7 @@ function Home() {
             <div className="flex items-center space-x-md">
               <button
                 className="bg-primary text-on-primary font-medium px-lg py-sm rounded-lg hover:opacity-90 transition-all shadow-md"
-                onClick={() => navigate('/upload')}
+               onClick={() => navigate('/signup')}
               >
                 Get Started
               </button>
