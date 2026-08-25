@@ -1,0 +1,62 @@
+.upload-page {
+  max-width: 600px;
+  margin: 60px auto;
+  text-align: center;
+  padding: 0 20px;
+}
+
+.upload-page h1 {
+  font-size: 28px;
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  color: #666;
+  margin-bottom: 32px;
+}
+
+.dropzone {
+  border: 2px dashed #c3c9f5;
+  border-radius: 12px;
+  padding: 48px 24px;
+  cursor: pointer;
+  background: #f8f9ff;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.dropzone-active {
+  border-color: #4f6df5;
+  background: #eef1ff;
+}
+
+.dropzone-text {
+  font-weight: 600;
+  font-size: 16px;
+  margin-bottom: 4px;
+}
+
+.dropzone-hint {
+  color: #888;
+  font-size: 13px;
+}
+
+.error-text {
+  color: #d33;
+  margin-top: 12px;
+}
+
+.choose-file-btn {
+  margin-top: 24px;
+  padding: 10px 28px;
+  background: #4f6df5;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.choose-file-btn:disabled {
+  background: #b8c1f0;
+  cursor: not-allowed;
+}
