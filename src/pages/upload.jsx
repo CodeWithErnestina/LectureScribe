@@ -1,8 +1,10 @@
 import './upload.css';
 import { useState, useRef } from 'react';
+import { useNavigate } from 'react-router-dom';
 
 function Upload() {
   const [dragActive, setDragActive] = useState(false);
+  const navigate = useNavigate();
   const [selectedFile, setSelectedFile] = useState(null);
   const [error, setError] = useState('');
   const fileInputRef = useRef(null);
@@ -46,10 +48,9 @@ function Upload() {
   };
 
   const handleUploadClick = () => {
-    // Placeholder — wired to POST /api/lectures once backend upload route exists
-    console.log('Uploading:', selectedFile);
-  };
-
+  console.log('Uploading:', selectedFile);
+  navigate('/processing');
+};
   return (
     <div className="upload-page">
       <h1>Upload Your Lecture</h1>
